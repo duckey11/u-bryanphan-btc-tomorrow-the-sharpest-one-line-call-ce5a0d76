@@ -19,11 +19,15 @@ ENTRY = (
 
 FILE_MODE = 0o644
 
+MAX_CHARS = 160
+
 
 def write_entry(output_path):
     """Write ENTRY as exact bytes, with no trailing newline."""
     if "\n" in ENTRY:
         raise ValueError("entry must be a single line")
+    if len(ENTRY) > MAX_CHARS:
+        raise ValueError("entry must be at most 160 characters")
     directory = os.path.dirname(output_path)
     if directory:
         os.makedirs(directory, exist_ok=True)
